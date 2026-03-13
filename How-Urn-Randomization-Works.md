@@ -99,13 +99,13 @@ Permuted block randomization forces exact balance at block boundaries but has a 
 Stratified block randomization handles a few factors well but "begins to fail when the number of blocks approaches half the sample size" (Kalish & Begg, 1985). Urn randomization handles many factors naturally through per-factor urns without combinatorial explosion.
 
 ### vs. Minimization
-Minimization (Pocock & Simon, 1975) achieves the strongest overall balance but treatment assignments "sometimes become highly predictable" (Scott et al., 2002), particularly with a high deterministic component. Urn randomization offers a different balance–randomness tradeoff with lower predictability and stronger theoretical properties for inference (Wei & Lachin, 1988).
+Minimization (Pocock & Simon, 1975) achieves the strongest overall balance but treatment assignments can become highly predictable (Scott et al., 2002), particularly with a high deterministic component. Urn randomization offers a different balance–randomness tradeoff with lower predictability and stronger theoretical properties for inference (Wei & Lachin, 1988).
 
 See [[Comparison with Other Methods]] for a detailed comparison table with full references.
 
 ## References
 
-- Wei, L.J. (1978). The Adaptive Biased Coin Design for Sequential Experiments. *Annals of Statistics*, 6(1), 92–100. [doi:10.1214/aos/1176344068](https://doi.org/10.1214/aos/1176344068)
+- Wei, L.J. (1978). An Application of an Urn Model to the Design of Sequential Controlled Clinical Trials. *Journal of the American Statistical Association*, 73(363), 559–563.
 - Wei, L.J. & Lachin, J.M. (1988). Properties of the urn randomization in clinical trials. *Controlled Clinical Trials*, 9(4), 345–364.
 - Efron, B. (1971). Forcing a Sequential Experiment to be Balanced. *Biometrika*, 58(3), 403–417.
 - Berger, V.W., Ivanova, A., & Deloria-Knoll, M. (2003). Minimizing predictability while retaining balance through the use of less restrictive randomization procedures. *Statistics in Medicine*, 22(19), 3017–3028.

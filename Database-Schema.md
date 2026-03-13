@@ -7,7 +7,7 @@ The system uses two separate SQLite databases (or one shared database with multi
 
 ## Study Tables
 
-For each study, two tables are created with the study name as a prefix.
+For each study, two tables are created with the study name as a prefix. Non-word characters (spaces, hyphens, etc.) in the study name are replaced with underscores in the table name (e.g., "Example Study" → `Example_Study_config`).
 
 ### `{study_name}_config`
 
@@ -80,7 +80,7 @@ The `ENUM` types are generated from the configuration:
 | Column | Type | Constraints | Description |
 |--------|------|-------------|-------------|
 | `id` | INTEGER | PRIMARY KEY, AUTO | Internal study ID |
-| `name` | VARCHAR | UNIQUE, NOT NULL | Study name (matches config YAML key) |
+| `name` | VARCHAR | UNIQUE | Study name (matches config YAML key) |
 
 ### `user_to_study`
 
@@ -88,8 +88,8 @@ Many-to-many association between users and studies.
 
 | Column | Type | Constraints |
 |--------|------|-------------|
-| `user_id` | INTEGER | FK → user.id |
-| `study_id` | INTEGER | FK → study.id |
+| `user_id` | INTEGER | PK, FK → user.id |
+| `study_id` | INTEGER | PK, FK → study.id |
 
 ### `flask_dance_oauth`
 
@@ -99,9 +99,9 @@ Stores OAuth tokens (managed by Flask-Dance).
 |--------|------|-------------|-------------|
 | `id` | INTEGER | PRIMARY KEY | |
 | `provider` | VARCHAR | NOT NULL | OAuth provider (e.g., `google`) |
-| `provider_user_id` | VARCHAR | UNIQUE | Google user ID |
+| `provider_user_id` | VARCHAR | UNIQUE, NOT NULL | Google user ID |
 | `token` | JSON | | OAuth token (stored as JSON) |
-| `user_id` | INTEGER | FK → user.id | Linked user |
+| `user_id` | INTEGER | NOT NULL, FK → user.id | Linked user |
 
 ## How Tables are Created
 
@@ -144,10 +144,10 @@ rows = session.query(study.participant).all()
 sqlite3 urn-randomization.db
 
 .tables
-# Example Study_config  Example Study_history  user  study  ...
+# Example_Study_config  Example_Study_history  user  study  ...
 
-SELECT * FROM "Example Study_history" LIMIT 5;
-SELECT value FROM "Example Study_config" WHERE param = 'treatments';
+SELECT * FROM "Example_Study_history" LIMIT 5;
+SELECT value FROM "Example_Study_config" WHERE param = 'treatments';
 ```
 
 ## The `bg_state` Column

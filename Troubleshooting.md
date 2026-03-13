@@ -19,7 +19,7 @@ pip uninstall datatables
 pip install sqlalchemy-datatables
 ```
 
-### `confuse.NotFoundError: 'treatments' not found`
+### `confuse.NotFoundError` or `click.UsageError` about missing factors
 The config file doesn't match the expected study name. Check:
 1. `URAND_CONFIG_FILE` points to the right file
 2. `URAND_STUDY_NAME` matches a top-level key in that file
@@ -73,11 +73,12 @@ Check that the user is authenticated. Content is only rendered inside the `{% if
 
 ## REST API
 
-### `{"message": "Missing required parameters.", "status": 400}`
-Missing required parameters. The response will describe the specific missing parameter. Ensure you're passing:
-- `api_key`
-- `study`
-- For POST: `id` and all factor names
+### `{"message": "Please pass a value for factor ... with your request.", "status": 400}`
+A required parameter is missing. The API returns specific messages for each case:
+- Missing study: `"Please pass a study name with your request."`
+- Missing participant ID: `"Please pass the participant id with your request."`
+- Missing factor: `"Please pass a value for factor {name} with your request."`
+- Invalid factor value: `"Invalid level supplied for factor {name}. Allowed levels are: [...]"`
 
 ### `{"message": "Unauthorized request", "status": 401}`
 The API key is invalid. Verify it:
@@ -117,7 +118,7 @@ ls -la urn-randomization.db
 ### Render deploy fails with "No module named..."
 Ensure `requirements.txt` includes all dependencies. The `render.yaml` build command should install them:
 ```yaml
-buildCommand: pip install -r requirements.txt && pip install -e .
+buildCommand: pip install -r requirements.txt && flask init-demo
 ```
 
 ### Static files not loading in production

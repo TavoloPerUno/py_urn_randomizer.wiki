@@ -15,7 +15,7 @@ urn-randomization-flask/
 │   ├── __init__.py          # App factory, lazy Study proxy, demo mode
 │   ├── app.py               # Route handlers (web UI + REST API)
 │   ├── models.py            # User, Study, OAuth SQLAlchemy models
-│   ├── forms.py             # WTForms (auto-generated from DB schema)
+│   ├── forms.py             # WTForms (derived from dynamic participant model)
 │   ├── oauth.py             # Google OAuth 2.0 via Flask-Dance
 │   ├── plots.py             # Bokeh chart generation
 │   ├── cli.py               # Flask CLI commands (createdb, add_user, etc.)
@@ -77,8 +77,8 @@ This separation means you can use the randomization engine without the web inter
               ┌────────────▼────────────┐
               │    SQLite Database      │
               ├─────────────────────────┤
-              │ {study}_config          │
-              │ {study}_history         │
+              │ {study_name}_config     │
+              │ {study_name}_history    │
               │ user                    │
               │ flask_dance_oauth       │
               └─────────────────────────┘

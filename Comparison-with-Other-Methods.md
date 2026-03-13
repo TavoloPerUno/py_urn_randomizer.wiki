@@ -48,11 +48,11 @@ This page compares urn randomization with other common randomization methods use
 - **Allocation predictability**: "If the block size is known to trial personnel and the intervention group is revealed after assignment, then the last allocation within each block can always be predicted" — this is a unique property of permuted blocks where assignments become deterministic (Berger et al., 2003; NCI Randomization Tool)
 - **Selection bias risk**: Schulz et al. (1995) demonstrated that trials with inadequate allocation concealment overestimated treatment effects by approximately 41%
 - Variable block sizes mitigate but do not eliminate predictability (Matts & Lachin, 1988)
-- The permuted block design "carries the risk of selection biases caused by high proportion of deterministic assignments" (Zhao et al., 2012)
+- Zhao et al. (2012) found that permuted block designs have the highest correct guess probability among common designs, making them the most vulnerable to selection bias
 
 **When to choose**: Double-blinded trials where investigators cannot observe assignments, or when regulatory requirements specifically mandate block randomization.
 
-**Urn comparison**: Wei & Lachin (1988) showed the urn design "is not as vulnerable to experimental bias as are other restricted randomization procedures." Unlike permuted blocks, the urn design has no deterministic assignments — the allocation probability shifts continuously but never reaches 0% or 100% for any arm (Zhao et al., 2012). The NCI Clinical Trial Randomization Tool notes that the block urn design is "analogous to permuted blocks but much improved in that the blocks 'reset' under certain conditions, thereby reducing overall predictability."
+**Urn comparison**: Wei & Lachin (1988) showed the urn design "is not as vulnerable to experimental bias as are other restricted randomization procedures." Unlike permuted blocks, the urn design has no deterministic assignments — the allocation probability shifts continuously but never reaches 0% or 100% for any arm (Zhao et al., 2012). Note: The NCI Clinical Trial Randomization Tool describes a related but distinct method, the "block urn design" (Zhao, 2011), as "analogous to permuted blocks but much improved in that the blocks 'reset' under certain conditions, thereby reducing overall predictability."
 
 ---
 
@@ -86,8 +86,8 @@ This page compares urn randomization with other common randomization methods use
 - Can be started mid-trial
 
 **Cons**:
-- **Allocation predictability**: Treatment assignments "sometimes become highly predictable" (Scott et al., 2002). With p=1 (fully deterministic), the next assignment can be predicted with certainty by anyone who knows the current marginal totals. Even with p<1, the favored arm is often apparent.
-- Scott et al. (2002) argued that this predictability concern "is also true of other methods, including stratified randomization" and shouldn't be overpenalized, but the debate remains unresolved.
+- **Allocation predictability**: Treatment assignments can become highly predictable (Scott et al., 2002). With p=1 (fully deterministic), the next assignment can be predicted with certainty by anyone who knows the current marginal totals. Even with p<1, the favored arm is often apparent.
+- Scott et al. (2002) noted that predictability concerns also apply to other methods, including stratified randomization, but the debate remains unresolved.
 - The theoretical properties of test statistics under minimization are less well-established than under urn randomization (Rosenberger & Lachin, 2016)
 
 **When to choose**: When factor balance is the highest priority and the trial is double-blinded (making selection bias from predictability less of a concern).
@@ -141,9 +141,8 @@ Based on the literature, urn randomization is well-suited when:
 - Pocock, S.J. & Simon, R. (1975). Sequential Treatment Assignment with Balancing for Prognostic Factors in the Controlled Clinical Trial. *Biometrics*, 31(1), 103–115.
 - Rosenberger, W.F. & Lachin, J.M. (2016). *Randomization in Clinical Trials: Theory and Practice*. 2nd ed. Wiley.
 - Schulz, K.F., Chalmers, I., Hayes, R.J., & Altman, D.G. (1995). Empirical evidence of bias: dimensions of methodological quality associated with estimates of treatment effects in controlled trials. *JAMA*, 273(5), 408–412.
-- Schulz, K.F. & Grimes, D.A. (2002). Allocation concealment in randomised trials: defending against deciphering. *The Lancet*, 359(9306), 614–618.
 - Scott, N.W., McPherson, G.C., Ramsay, C.R., & Campbell, M.K. (2002). The method of minimization for allocation to clinical trials: a review. *Controlled Clinical Trials*, 23(6), 662–674.
-- Wei, L.J. (1978). The Adaptive Biased Coin Design for Sequential Experiments. *Annals of Statistics*, 6(1), 92–100. [doi:10.1214/aos/1176344068](https://doi.org/10.1214/aos/1176344068)
+- Wei, L.J. (1978). An Application of an Urn Model to the Design of Sequential Controlled Clinical Trials. *Journal of the American Statistical Association*, 73(363), 559–563.
 - Wei, L.J. & Lachin, J.M. (1988). Properties of the urn randomization in clinical trials. *Controlled Clinical Trials*, 9(4), 345–364.
 - Zhao, W. (2014). A better alternative to stratified permuted block design for subject randomization in clinical trials. *Statistics in Medicine*, 33(30), 5239–5248.
 - Zhao, W., Weng, Y., Wu, Q., & Palesch, Y. (2012). Quantitative comparison of randomization designs in sequential clinical trials based on treatment balance and allocation randomness. *Pharmaceutical Statistics*, 11(1), 39–48.

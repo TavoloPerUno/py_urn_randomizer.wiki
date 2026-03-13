@@ -28,7 +28,7 @@ Practically, 8–10 factors work well. The system handles many factors better th
 ## Setup & Configuration
 
 ### What Python version do I need?
-Python 3.12 or later.
+Python 3.13 or later.
 
 ### Can I use PostgreSQL instead of SQLite?
 Yes. Change the `db` parameter in `config.yaml` to any SQLAlchemy-compatible connection string:

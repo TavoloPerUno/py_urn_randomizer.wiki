@@ -15,7 +15,7 @@ The plugin system lets you add custom post-processing logic that runs after each
 ```python
 # plugins/my_plugin.py
 
-service = "my_plugin"  # Optional: identifier for logging
+service = "my_plugin"  # Optional: set as participant.user when the plugin overrides
 
 def randomize(study, participant):
     """

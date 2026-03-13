@@ -19,7 +19,6 @@ The web interface uses Google OAuth 2.0 for authentication. This guide walks thr
    - **Developer contact**: your email
 4. Click **Save and Continue**.
 5. Under **Scopes**, add:
-   - `openid`
    - `email`
    - `profile`
 6. Click **Save and Continue** through the remaining steps.
