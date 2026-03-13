@@ -84,20 +84,28 @@ The system uses NumPy's PCG64 pseudo-random number generator seeded with `starti
 
 ## Why Urn Randomization?
 
+Wei & Lachin (1988) characterized the urn design as "a compromise between designs that yield perfect balance in treatment assignments and complete randomization which eliminates experimental bias." Specifically:
+
 ### vs. Simple Randomization
-Simple randomization (fair coin flip) can produce imbalanced groups, especially in small trials. Urn randomization actively corrects imbalances.
+Simple randomization can produce imbalanced groups, especially in small trials (Efron, 1971). Urn randomization actively corrects imbalances in the early phase while converging toward simple randomization behavior as the trial grows (Wei & Lachin, 1988).
 
 ### vs. Block Randomization
-Block randomization forces exact balance within fixed-size blocks but is predictable — if the block size is known, the last assignment in a block is deterministic. Urn randomization is less predictable while still achieving balance.
+Permuted block randomization forces exact balance at block boundaries but has a high proportion of deterministic assignments — if the block size is known, the last assignment(s) in a block can be predicted with certainty (Berger et al., 2003; Zhao et al., 2012). The urn design "is not as vulnerable to experimental bias as are other restricted randomization procedures" (Wei & Lachin, 1988) because it has no deterministic assignments.
 
 ### vs. Stratified Randomization
-Stratified randomization handles a few factors well but becomes impractical with many factors (combinatorial explosion of strata). Urn randomization handles many factors naturally through per-factor urns.
+Stratified block randomization handles a few factors well but "begins to fail when the number of blocks approaches half the sample size" (Pond & Berdel, 2005). Urn randomization handles many factors naturally through per-factor urns without combinatorial explosion.
 
 ### vs. Minimization
-Minimization achieves the best balance but is highly predictable (often deterministic). Urn randomization trades slightly less balance for better unpredictability.
+Minimization (Pocock & Simon, 1975) achieves the strongest overall balance but treatment assignments "sometimes become highly predictable" (Pond & Berdel, 2005), particularly with a high deterministic component. Urn randomization offers a different balance–randomness tradeoff with lower predictability and stronger theoretical properties for inference (Wei & Lachin, 1988).
 
-See [[Comparison with Other Methods]] for a detailed comparison table.
+See [[Comparison with Other Methods]] for a detailed comparison table with full references.
 
-## Reference
+## References
 
-> Wei, L.J. (1978). The Adaptive Biased Coin Design for Sequential Experiments. *Annals of Statistics*, 6(1), 92–100. [doi:10.1214/aos/1176344068](https://doi.org/10.1214/aos/1176344068)
+- Wei, L.J. (1978). The Adaptive Biased Coin Design for Sequential Experiments. *Annals of Statistics*, 6(1), 92–100. [doi:10.1214/aos/1176344068](https://doi.org/10.1214/aos/1176344068)
+- Wei, L.J. & Lachin, J.M. (1988). Properties of the urn randomization in clinical trials. *Controlled Clinical Trials*, 9(4), 345–364.
+- Efron, B. (1971). Forcing a Sequential Experiment to be Balanced. *Biometrika*, 58(3), 403–417.
+- Berger, V.W., Ivanova, A., & Knoll, M.D. (2003). Minimizing predictability while retaining balance through the use of less restrictive randomization procedures. *Statistics in Medicine*, 22(19), 3017–3028.
+- Pocock, S.J. & Simon, R. (1975). Sequential Treatment Assignment with Balancing for Prognostic Factors in the Controlled Clinical Trial. *Biometrics*, 31(1), 103–115.
+- Zhao, W., Weng, Y., Wu, Q., & Palesch, Y. (2012). Quantitative comparison of randomization designs. *Pharmaceutical Statistics*, 11(1), 39–48.
+- Pond, G.R. & Berdel, W.E. (2005). See also: Beller, E.M. et al. (2002), Cochrane Collaboration methods groups.

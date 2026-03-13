@@ -5,12 +5,13 @@
 ### What is urn randomization?
 Urn randomization (Wei, 1978) is an adaptive randomization method for clinical trials. It uses a virtual "urn" of colored balls to assign treatments, adjusting probabilities after each assignment to maintain balance across prognostic factors. See [[How Urn Randomization Works]] for a detailed explanation.
 
-### How is this different from REDCap's randomization module?
-REDCap uses pre-generated block randomization lists. This system uses adaptive urn randomization, which:
-- Doesn't require pre-generated lists
-- Adapts in real time to the current balance state
-- Is less predictable than block randomization
-- Handles many factors without combinatorial explosion
+### How does this compare to randomization in platforms like REDCap?
+REDCap's built-in randomization module supports stratified permuted block randomization using pre-generated allocation tables (minimization is available via a separate [external module](https://github.com/Nottingham-CTU/REDCap-Minimization)). This system uses urn randomization (Wei, 1978), which differs in that:
+- It does not require pre-generated allocation tables — assignments are computed adaptively in real time
+- It has lower allocation predictability than permuted block designs (Wei & Lachin, 1988)
+- It handles many prognostic factors without the combinatorial explosion that limits stratified block designs (Kalish & Begg, 1985)
+
+Both approaches are valid. The choice depends on your trial's needs — see [[Comparison with Other Methods]] for details.
 
 ### Can I use this for a multi-site trial?
 Yes. Add `site` as a factor in your configuration. Each site combination gets its own urn, so balance is maintained within and across sites.
