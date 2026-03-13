@@ -36,7 +36,7 @@ flask createdb
 ### `sqlalchemy.exc.IntegrityError: UNIQUE constraint failed`
 You're trying to randomize a participant with an ID that already exists. Each participant ID must be unique within a study. Check existing participants:
 ```bash
-urn -s "Study Name" export - | grep P001
+urn -s "Study Name" export /tmp/check.csv && grep P001 /tmp/check.csv
 ```
 
 ### The database file is locked
@@ -73,19 +73,19 @@ Check that the user is authenticated. Content is only rendered inside the `{% if
 
 ## REST API
 
-### `{"message": "Invalid request", "status_code": 400}`
-Missing required parameters. Ensure you're passing:
+### `{"message": "Missing required parameters.", "status": 400}`
+Missing required parameters. The response will describe the specific missing parameter. Ensure you're passing:
 - `api_key`
 - `study`
 - For POST: `id` and all factor names
 
-### `{"message": "Unauthorized access", "status_code": 401}`
+### `{"message": "Unauthorized request", "status": 401}`
 The API key is invalid. Verify it:
 ```bash
 flask list_users
 ```
 
-### `{"message": "Study not found", "status_code": 404}`
+### `{"message": "Requested study does not exist.", "status": 404}`
 The `study` parameter doesn't match any study in the config. The name must match exactly (case-sensitive, including spaces).
 
 ### Factor values rejected

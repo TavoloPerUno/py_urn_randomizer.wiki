@@ -100,7 +100,7 @@ Stores OAuth tokens (managed by Flask-Dance).
 | `id` | INTEGER | PRIMARY KEY | |
 | `provider` | VARCHAR | NOT NULL | OAuth provider (e.g., `google`) |
 | `provider_user_id` | VARCHAR | UNIQUE | Google user ID |
-| `token` | JSON | | Encrypted OAuth token |
+| `token` | JSON | | OAuth token (stored as JSON) |
 | `user_id` | INTEGER | FK → user.id | Linked user |
 
 ## How Tables are Created

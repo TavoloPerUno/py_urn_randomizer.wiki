@@ -6,15 +6,15 @@
 Urn randomization (Wei, 1978) is an adaptive randomization method for clinical trials. It uses a virtual "urn" of colored balls to assign treatments, adjusting probabilities after each assignment to maintain balance across prognostic factors. See [[How Urn Randomization Works]] for a detailed explanation.
 
 ### How does this compare to randomization in platforms like REDCap?
-REDCap's built-in randomization module supports stratified permuted block randomization using pre-generated allocation tables (minimization is available via a separate [external module](https://github.com/Nottingham-CTU/REDCap-Minimization)). This system uses urn randomization (Wei, 1978), which differs in that:
+REDCap's built-in randomization module supports stratified permuted block randomization using externally generated allocation tables that are uploaded into the system (minimization is available via a separate [external module](https://github.com/Nottingham-CTU/REDCap-Minimization)). This system uses urn randomization (Wei, 1978), which differs in that:
 - It does not require pre-generated allocation tables — assignments are computed adaptively in real time
-- It has lower allocation predictability than permuted block designs (Wei & Lachin, 1988)
+- It has favorable allocation randomness properties compared to permuted block designs (Lachin, Matts & Wei, 1988)
 - It handles many prognostic factors without the combinatorial explosion that limits stratified block designs (Kalish & Begg, 1985)
 
 Both approaches are valid. The choice depends on your trial's needs — see [[Comparison with Other Methods]] for details.
 
 ### Can I use this for a multi-site trial?
-Yes. Add `site` as a factor in your configuration. Each site combination gets its own urn, so balance is maintained within and across sites.
+Yes. Add `site` as a factor in your configuration. Each factor level (including each site) gets its own urn, so the adaptive mechanism balances assignments within each level independently.
 
 ### Is the randomization reproducible?
 Yes. The system uses NumPy's PCG64 pseudo-random number generator with a configurable seed. The full RNG state is saved after each assignment. Given the same seed and sequence of participants, the system produces identical assignments.
@@ -65,7 +65,7 @@ The current implementation uses Google OAuth via Flask-Dance. Supporting other p
 Click the Excel icon above the participant table in the dashboard. This exports all participants (not just the current page) to an `.xlsx` file.
 
 ### Can multiple users randomize simultaneously?
-Yes. Each randomization is an atomic database operation. The RNG state is loaded and saved within a single transaction, so concurrent users won't produce conflicts. However, with SQLite, write contention under very high concurrency may be a concern — consider PostgreSQL for busy deployments.
+Yes, but with caveats. The system does not use database-level locking for the randomization sequence. Under typical usage with a small number of concurrent users, this is not a problem, but under very high concurrency the same RNG state could theoretically be read by two simultaneous requests. For busy deployments, consider PostgreSQL with appropriate isolation levels, or serialize randomization requests through a task queue.
 
 ## REST API
 

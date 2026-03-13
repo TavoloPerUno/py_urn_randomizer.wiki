@@ -79,15 +79,15 @@ This separation means you can use the randomization engine without the web inter
               ├─────────────────────────┤
               │ {study}_config          │
               │ {study}_history         │
-              │ flask_users             │
-              │ flask_oauth             │
+              │ user                    │
+              │ flask_dance_oauth       │
               └─────────────────────────┘
 ```
 
 ## Key Design Decisions
 
 ### Dynamic Table Schema
-The participant table schema is generated at runtime from the study configuration. Each factor becomes an `Enum` column (`f_site`, `f_age_group`, etc.) with its levels as valid values. This is done via SQLAlchemy's `automap_base()` which reflects the database schema into Python classes.
+The participant table schema is programmatically defined from the study configuration — each factor becomes an `Enum` column (`f_site`, `f_age_group`, etc.) with its levels as valid values. After the schema is created, SQLAlchemy's `automap_base()` generates ORM classes from the defined metadata.
 
 **Why?** Different studies have different factors. A static schema would require code changes for each new study.
 
