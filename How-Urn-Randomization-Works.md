@@ -110,6 +110,6 @@ See [[Comparison with Other Methods]] for a detailed comparison table with full 
 - Efron, B. (1971). Forcing a Sequential Experiment to be Balanced. *Biometrika*, 58(3), 403–417.
 - Berger, V.W., Ivanova, A., & Deloria-Knoll, M. (2003). Minimizing predictability while retaining balance through the use of less restrictive randomization procedures. *Statistics in Medicine*, 22(19), 3017–3028.
 - Pocock, S.J. & Simon, R. (1975). Sequential Treatment Assignment with Balancing for Prognostic Factors in the Controlled Clinical Trial. *Biometrics*, 31(1), 103–115.
-- Zhao, W., Weng, Y., Wu, Q., & Palesch, Y. (2012). Quantitative comparison of randomization designs. *Pharmaceutical Statistics*, 11(1), 39–48.
+- Zhao, W., Weng, Y., Wu, Q., & Palesch, Y. (2012). Quantitative comparison of randomization designs in sequential clinical trials based on treatment balance and allocation randomness. *Pharmaceutical Statistics*, 11(1), 39–48.
 - Kalish, L.A. & Begg, C.B. (1985). Treatment allocation methods in clinical trials: A review. *Statistics in Medicine*, 4(2), 129–144.
 - Scott, N.W., McPherson, G.C., Ramsay, C.R., & Campbell, M.K. (2002). The method of minimization for allocation to clinical trials: A review. *Controlled Clinical Trials*, 23(6), 662–674.

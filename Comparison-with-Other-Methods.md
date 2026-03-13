@@ -26,7 +26,7 @@ This page compares urn randomization with other common randomization methods use
 - Eliminates any possibility of selection bias
 
 **Cons**:
-- No balance guarantee — may result in "unequal number of individuals assigned to each arm" especially in small samples (Efron, 1971)
+- No balance guarantee — may result in unequal numbers of individuals assigned to each arm, especially in small samples (Efron, 1971)
 - No mechanism to balance prognostic factors
 
 **When to choose**: Rosenberger & Lachin (2016) note that simple randomization is appropriate for large trials (n > 100) where natural convergence is sufficient.
@@ -144,5 +144,6 @@ Based on the literature, urn randomization is well-suited when:
 - Scott, N.W., McPherson, G.C., Ramsay, C.R., & Campbell, M.K. (2002). The method of minimization for allocation to clinical trials: a review. *Controlled Clinical Trials*, 23(6), 662–674.
 - Wei, L.J. (1978). An Application of an Urn Model to the Design of Sequential Controlled Clinical Trials. *Journal of the American Statistical Association*, 73(363), 559–563.
 - Wei, L.J. & Lachin, J.M. (1988). Properties of the urn randomization in clinical trials. *Controlled Clinical Trials*, 9(4), 345–364.
+- Zhao, W. & Weng, Y. (2011). Block urn design - a new randomization algorithm for sequential trials with two or more treatments and balanced or unbalanced allocation. *Contemporary Clinical Trials*, 32(6), 953–961.
 - Zhao, W. (2014). A better alternative to stratified permuted block design for subject randomization in clinical trials. *Statistics in Medicine*, 33(30), 5239–5248.
 - Zhao, W., Weng, Y., Wu, Q., & Palesch, Y. (2012). Quantitative comparison of randomization designs in sequential clinical trials based on treatment balance and allocation randomness. *Pharmaceutical Statistics*, 11(1), 39–48.
