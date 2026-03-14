@@ -27,7 +27,7 @@ urn-randomization-flask/
 │   └── tues_asgmt.py       # Example: Tuesday assignment cap
 │
 ├── tests/                    # Test suite
-├── sphinx-config/            # Sphinx documentation source
+├── docs/                     # Sphinx documentation source
 ├── config.yaml               # Study configuration (git-ignored)
 ├── config-sample.yaml        # Configuration template
 └── config-demo.yaml          # Demo study configuration
