@@ -8,7 +8,7 @@ Urn randomization (Wei, 1978) is an adaptive randomization method for clinical t
 ### How does this compare to randomization in platforms like REDCap?
 REDCap's built-in randomization module supports stratified permuted block randomization using externally generated allocation tables that are uploaded into the system (minimization is available via a separate [external module](https://github.com/Nottingham-CTU/REDCap-Minimization)). This system uses urn randomization (Wei, 1978), which differs in that:
 - It does not require pre-generated allocation tables — assignments are computed adaptively in real time
-- It has favorable allocation randomness properties compared to permuted block designs (Lachin, Matts & Wei, 1988)
+- It has favorable allocation randomness properties compared to permuted block designs (Wei & Lachin, 1988)
 - It handles many prognostic factors without the combinatorial explosion that limits stratified block designs (Kalish & Begg, 1985)
 
 Both approaches are valid. The choice depends on your trial's needs — see [[Comparison with Other Methods]] for details.
